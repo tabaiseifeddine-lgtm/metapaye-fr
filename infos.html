@@ -1,0 +1,696 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MÉTAPAYE — Formation Paie | Mysilae | Externalisation</title>
+  <meta name="description" content="Centre de formation et CFA - certification Qualiopi en cours (audit décembre 2026). Titre Professionnel Gestionnaire de Paie, revendeur officiel Mysilae, externalisation de la paie pour TPE/PME." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0d1b35;
+      --navy-light: #1a2d50;
+      --gold: #F26B1D;
+      --gold-hover: #D9570C;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --green: #16a34a;
+      --blue-cpf: #003189;
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.15);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--navy); background: var(--white); }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--navy);
+      color: rgba(255,255,255,0.9);
+      font-size: 13px;
+      padding: 8px 0;
+      text-align: center;
+    }
+    .topbar strong { color: var(--gold); }
+    .topbar a { color: var(--gold); text-decoration: underline; margin-left: 8px; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 68px;
+    }
+    .logo { font-size: 22px; font-weight: 900; color: var(--navy); text-decoration: none; letter-spacing: -0.5px; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 4px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--gray-700);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 6px;
+      transition: all .2s;
+    }
+    .nav-links a:hover { background: var(--gray-100); color: var(--navy); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-right a { font-size: 13px; color: var(--gray-700); text-decoration: none; font-weight: 500; }
+    .btn-nav {
+      background: var(--navy); color: var(--white) !important;
+      padding: 9px 18px; border-radius: 7px; font-size: 13px;
+      font-weight: 600; text-decoration: none !important; transition: background .2s;
+    }
+    .btn-nav:hover { background: var(--navy-light) !important; }
+    .btn-gold {
+      background: var(--gold); color: var(--white) !important;
+      padding: 9px 18px; border-radius: 7px; font-size: 13px;
+      font-weight: 700; text-decoration: none !important; transition: background .2s;
+    }
+    .btn-gold:hover { background: var(--gold-hover) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3560 60%, #0d2545 100%);
+      color: var(--white); position: relative; overflow: hidden;
+      padding: 80px 24px 70px;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1400&q=80') center/cover;
+      opacity: 0.08;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 400px; gap: 48px; align-items: center;
+      position: relative;
+    }
+    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white); font-size: 12px; font-weight: 600;
+      padding: 5px 12px; border-radius: 20px;
+    }
+    .badge.gold { background: var(--gold); border-color: var(--gold); }
+    .hero h1 { font-size: 46px; font-weight: 900; line-height: 1.1; margin-bottom: 18px; letter-spacing: -1px; }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero p { font-size: 17px; color: rgba(255,255,255,0.82); line-height: 1.6; margin-bottom: 28px; max-width: 520px; }
+    .hero-stats { display: flex; gap: 28px; margin-bottom: 32px; }
+    .hero-stat .num { font-size: 26px; font-weight: 800; color: var(--gold); }
+    .hero-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-hero-main {
+      background: var(--gold); color: var(--white); font-weight: 700;
+      padding: 14px 28px; border-radius: 8px; text-decoration: none;
+      font-size: 15px; transition: all .2s; border: none; cursor: pointer;
+      display: inline-block;
+    }
+    .btn-hero-main:hover { background: var(--gold-hover); transform: translateY(-1px); }
+    .btn-hero-sec {
+      background: rgba(255,255,255,0.1); color: var(--white); font-weight: 600;
+      padding: 14px 28px; border-radius: 8px; text-decoration: none;
+      font-size: 15px; transition: all .2s; border: 1px solid rgba(255,255,255,0.3);
+      display: inline-block;
+    }
+    .btn-hero-sec:hover { background: rgba(255,255,255,0.18); }
+
+    /* ── HERO FORM CARD ── */
+    .hero-card {
+      background: var(--white); border-radius: 14px;
+      padding: 30px; box-shadow: var(--shadow-lg);
+      color: var(--navy);
+    }
+    .hero-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .hero-card p { font-size: 13px; color: var(--gray-500); margin-bottom: 20px; }
+    .situation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .situation-btn {
+      border: 1.5px solid var(--gray-200); border-radius: 8px;
+      padding: 14px 10px; text-align: center; cursor: pointer;
+      font-size: 13px; font-weight: 500; color: var(--gray-700);
+      text-decoration: none; transition: all .2s; background: var(--white);
+      display: block;
+    }
+    .situation-btn:hover, .situation-btn.active {
+      border-color: var(--gold); color: var(--navy); background: #fff4ec;
+    }
+    .situation-btn .ico { font-size: 22px; display: block; margin-bottom: 6px; }
+    .hero-card .divider { text-align: center; color: var(--gray-500); font-size: 12px; margin: 14px 0; }
+    .hero-card input {
+      width: 100%; border: 1.5px solid var(--gray-200); border-radius: 7px;
+      padding: 11px 14px; font-size: 14px; font-family: inherit;
+      margin-bottom: 10px; transition: border-color .2s; outline: none;
+    }
+    .hero-card input:focus { border-color: var(--gold); }
+    .hero-card .btn-submit {
+      width: 100%; background: var(--gold); color: var(--white);
+      border: none; border-radius: 7px; padding: 13px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      transition: background .2s; font-family: inherit;
+    }
+    .hero-card .btn-submit:hover { background: var(--gold-hover); }
+    .hero-card .trust { font-size: 11px; color: var(--gray-500); text-align: center; margin-top: 10px; }
+
+    /* ── STATS BAR ── */
+    .statsbar {
+      background: var(--gray-50); border-bottom: 1px solid var(--gray-200);
+      padding: 20px 24px;
+    }
+    .statsbar-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 16px;
+    }
+    .stat-item { text-align: center; }
+    .stat-item .snum { font-size: 28px; font-weight: 800; color: var(--navy); }
+    .stat-item .slbl { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block; background: #fff1e6; color: var(--gold);
+      font-size: 12px; font-weight: 700; padding: 5px 14px;
+      border-radius: 20px; margin-bottom: 14px; letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .section-title { font-size: 36px; font-weight: 800; line-height: 1.2; margin-bottom: 14px; }
+    .section-title em { color: var(--gold); font-style: normal; }
+    .section-sub { font-size: 16px; color: var(--gray-500); max-width: 580px; line-height: 1.6; margin-bottom: 40px; }
+
+    /* ── NAV TABS (Lefebvre Dalloz style) ── */
+    .section-tabs {
+      display: flex; gap: 0; border-bottom: 2px solid var(--gray-200);
+      margin-bottom: 40px; overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 14px 24px; font-size: 14px; font-weight: 600;
+      color: var(--gray-500); cursor: pointer; border-bottom: 3px solid transparent;
+      white-space: nowrap; text-decoration: none; transition: all .2s;
+      background: none; border-top: none; border-left: none; border-right: none;
+      font-family: inherit; margin-bottom: -2px;
+    }
+    .tab-btn.active, .tab-btn:hover { color: var(--navy); border-bottom-color: var(--gold); }
+
+    /* ── FORMATION SECTION ── */
+    #formation { background: var(--white); }
+    .formations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .formation-card {
+      border: 1.5px solid var(--gray-200); border-radius: 12px;
+      overflow: hidden; transition: all .25s; background: var(--white);
+    }
+    .formation-card:hover { border-color: var(--gold); box-shadow: var(--shadow); transform: translateY(-3px); }
+    .card-header {
+      background: var(--navy); color: var(--white);
+      padding: 18px 20px; position: relative;
+    }
+    .card-header .level-badge {
+      background: var(--gold); color: var(--white);
+      font-size: 11px; font-weight: 700; padding: 3px 10px;
+      border-radius: 20px; display: inline-block; margin-bottom: 8px;
+    }
+    .card-header h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .card-header .subtitle { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .card-body { padding: 20px; }
+    .card-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .meta-tag {
+      background: var(--gray-100); color: var(--gray-700);
+      font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 20px;
+    }
+    .meta-tag.cpf { background: #e8f0fe; color: var(--blue-cpf); }
+    .meta-tag.green { background: #dcfce7; color: var(--green); }
+    .card-body p { font-size: 13px; color: var(--gray-500); line-height: 1.5; margin-bottom: 14px; }
+    .card-features { list-style: none; margin-bottom: 18px; }
+    .card-features li {
+      font-size: 13px; color: var(--gray-700); padding: 4px 0;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .card-features li::before { content: '→'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+    .card-footer { padding: 16px 20px; border-top: 1px solid var(--gray-100); display: flex; gap: 10px; }
+    .btn-card-main {
+      flex: 1; background: var(--navy); color: var(--white);
+      padding: 10px 16px; border-radius: 7px; text-decoration: none;
+      font-size: 13px; font-weight: 600; text-align: center; transition: background .2s;
+    }
+    .btn-card-main:hover { background: var(--navy-light); }
+    .btn-card-sec {
+      flex: 1; border: 1.5px solid var(--gray-200); color: var(--gray-700);
+      padding: 10px 16px; border-radius: 7px; text-decoration: none;
+      font-size: 13px; font-weight: 600; text-align: center; transition: all .2s;
+    }
+    .btn-card-sec:hover { border-color: var(--navy); color: var(--navy); }
+    .formation-cta { text-align: center; margin-top: 40px; }
+
+    /* ── FINANCEMENT ── */
+    #financement { background: var(--gray-50); }
+    .financement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .fin-card {
+      border-radius: 12px; padding: 32px 24px; text-align: center;
+      color: var(--white); position: relative; overflow: hidden;
+    }
+    .fin-card.cpf { background: var(--blue-cpf); }
+    .fin-card.ft { background: var(--white); color: var(--navy); border: 2px solid var(--gray-200); }
+    .fin-card.opco { background: #1a7a4a; }
+    .fin-card .fin-logo { font-size: 40px; margin-bottom: 12px; }
+    .fin-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .fin-card p { font-size: 14px; opacity: 0.85; line-height: 1.5; }
+    .fin-card .fin-cta {
+      margin-top: 20px; display: inline-block; padding: 10px 22px;
+      background: rgba(255,255,255,0.2); border-radius: 7px;
+      font-size: 13px; font-weight: 600; text-decoration: none; color: var(--white);
+      transition: background .2s;
+    }
+    .fin-card.ft .fin-cta { background: var(--navy); color: var(--white); }
+    .fin-card .fin-cta:hover { background: rgba(255,255,255,0.3); }
+
+    /* ── MYSILAE ── */
+    #mysilae { background: var(--navy); color: var(--white); }
+    #mysilae .section-title { color: var(--white); }
+    #mysilae .section-sub { color: rgba(255,255,255,0.7); }
+    #mysilae .section-tag { background: rgba(242,107,29,0.18); color: var(--gold); }
+    .mysilae-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .mysilae-features { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+    .mysilae-features li {
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .mysilae-features .ico-box {
+      background: rgba(232,160,32,0.15); border-radius: 8px;
+      width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .mysilae-features h4 { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+    .mysilae-features p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.4; }
+    .mysilae-visual {
+      background: rgba(255,255,255,0.05); border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.1); padding: 30px;
+    }
+    .dashboard-mock {
+      background: var(--white); border-radius: 10px; padding: 20px;
+      color: var(--navy);
+    }
+    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .dash-title { font-size: 14px; font-weight: 700; }
+    .dash-badge { background: #dcfce7; color: var(--green); font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px; }
+    .dash-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .dash-stat { background: var(--gray-50); border-radius: 7px; padding: 12px; text-align: center; }
+    .dash-stat .n { font-size: 20px; font-weight: 800; color: var(--navy); }
+    .dash-stat .l { font-size: 10px; color: var(--gray-500); }
+    .dash-row { height: 8px; background: var(--gray-100); border-radius: 4px; margin-bottom: 8px; }
+    .dash-row.fill-80 { background: linear-gradient(90deg, var(--gold) 80%, var(--gray-100) 80%); }
+    .dash-row.fill-60 { background: linear-gradient(90deg, #3b82f6 60%, var(--gray-100) 60%); }
+    .dash-row.fill-95 { background: linear-gradient(90deg, var(--green) 95%, var(--gray-100) 95%); }
+    .mysilae-ctas { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-mysilae-main {
+      background: var(--gold); color: var(--white); font-weight: 700;
+      padding: 13px 24px; border-radius: 8px; text-decoration: none;
+      font-size: 14px; transition: background .2s;
+    }
+    .btn-mysilae-main:hover { background: var(--gold-hover); }
+    .btn-mysilae-sec {
+      background: rgba(255,255,255,0.1); color: var(--white); font-weight: 600;
+      padding: 13px 24px; border-radius: 8px; text-decoration: none;
+      font-size: 14px; border: 1px solid rgba(255,255,255,0.2); transition: all .2s;
+    }
+    .btn-mysilae-sec:hover { background: rgba(255,255,255,0.18); }
+
+    /* ── EXTERNALISATION ── */
+    #externalisation { background: var(--white); }
+    .ext-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .ext-features { display: flex; flex-direction: column; gap: 20px; }
+    .ext-feature { display: flex; gap: 16px; align-items: flex-start; }
+    .ext-feature .ico { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+    .ext-feature h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .ext-feature p { font-size: 13px; color: var(--gray-500); line-height: 1.5; }
+    .ext-card {
+      background: var(--gray-50); border-radius: 14px; padding: 32px;
+      border: 1.5px solid var(--gray-200);
+    }
+    .ext-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+    .ext-card p { font-size: 14px; color: var(--gray-500); margin-bottom: 20px; line-height: 1.6; }
+    .ext-list { list-style: none; margin-bottom: 24px; }
+    .ext-list li { font-size: 14px; padding: 6px 0; display: flex; gap: 8px; }
+    .ext-list li::before { content: '✓'; color: var(--green); font-weight: 700; }
+    .btn-devis {
+      display: block; text-align: center; background: var(--navy); color: var(--white);
+      padding: 14px 24px; border-radius: 8px; text-decoration: none;
+      font-size: 15px; font-weight: 700; transition: background .2s;
+    }
+    .btn-devis:hover { background: var(--navy-light); }
+    .btn-devis-gold {
+      display: inline-block; background: var(--gold); color: var(--white);
+      padding: 13px 28px; border-radius: 8px; text-decoration: none;
+      font-size: 15px; font-weight: 700; transition: background .2s; margin-top: 12px;
+    }
+    .btn-devis-gold:hover { background: var(--gold-hover); }
+
+    /* ── BLOG ── */
+    #blog { background: var(--gray-50); }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .blog-card {
+      background: var(--white); border-radius: 12px; overflow: hidden;
+      border: 1.5px solid var(--gray-200); transition: all .25s;
+    }
+    .blog-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: var(--gold); }
+    .blog-img {
+      height: 170px; background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+    }
+    .blog-img.blue { background: linear-gradient(135deg, var(--navy), #1a3560); }
+    .blog-img.gold { background: linear-gradient(135deg, #9a3a05, #F26B1D); }
+    .blog-img.teal { background: linear-gradient(135deg, #0d4b4b, #1a7a7a); }
+    .blog-body { padding: 20px; }
+    .blog-tag { font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .blog-body h3 { font-size: 15px; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
+    .blog-body p { font-size: 13px; color: var(--gray-500); line-height: 1.5; margin-bottom: 14px; }
+    .blog-meta { font-size: 12px; color: var(--gray-500); }
+    .blog-cta { text-align: center; margin-top: 36px; }
+    .btn-blog { display: inline-block; border: 2px solid var(--navy); color: var(--navy); padding: 12px 28px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 14px; transition: all .2s; }
+    .btn-blog:hover { background: var(--navy); color: var(--white); }
+
+    /* ── CONNEXION ── */
+    #connexion { background: var(--navy); color: var(--white); padding: 70px 24px; }
+    .connexion-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .conn-left h2 { font-size: 34px; font-weight: 800; margin-bottom: 14px; }
+    .conn-left h2 em { color: var(--gold); font-style: normal; }
+    .conn-left p { font-size: 16px; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 28px; }
+    .conn-options { display: flex; flex-direction: column; gap: 14px; }
+    .conn-option {
+      display: flex; align-items: center; gap: 16px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 18px 20px; text-decoration: none;
+      color: var(--white); transition: all .2s;
+    }
+    .conn-option:hover { background: rgba(255,255,255,0.12); border-color: var(--gold); }
+    .conn-option .conn-ico { font-size: 28px; flex-shrink: 0; }
+    .conn-option h4 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .conn-option p { font-size: 13px; color: rgba(255,255,255,0.6); margin: 0; }
+    .conn-right {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 36px;
+    }
+    .conn-right h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .conn-right p { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+    .conn-form input {
+      width: 100%; background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.15); border-radius: 7px;
+      padding: 12px 16px; font-size: 14px; color: var(--white);
+      font-family: inherit; margin-bottom: 12px; outline: none;
+      transition: border-color .2s;
+    }
+    .conn-form input::placeholder { color: rgba(255,255,255,0.4); }
+    .conn-form input:focus { border-color: var(--gold); }
+    .conn-form .btn-login {
+      width: 100%; background: var(--gold); color: var(--white);
+      border: none; border-radius: 7px; padding: 13px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      font-family: inherit; transition: background .2s;
+    }
+    .conn-form .btn-login:hover { background: var(--gold-hover); }
+    .conn-form .forgot { text-align: center; margin-top: 10px; font-size: 13px; color: rgba(255,255,255,0.5); }
+    .conn-form .forgot a { color: var(--gold); text-decoration: none; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--gray-50); padding: 70px 24px; }
+    .testimonials-inner { max-width: 1200px; margin: 0 auto; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+    .testi-card {
+      background: var(--white); border-radius: 12px; padding: 24px;
+      border: 1.5px solid var(--gray-200);
+    }
+    .stars { color: var(--gold); font-size: 15px; margin-bottom: 12px; }
+    .testi-card blockquote { font-size: 14px; color: var(--gray-700); line-height: 1.6; font-style: italic; margin-bottom: 16px; }
+    .testi-author { display: flex; gap: 12px; align-items: center; }
+    .testi-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 16px; }
+    .testi-name { font-size: 14px; font-weight: 700; }
+    .testi-role { font-size: 12px; color: var(--gray-500); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); color: rgba(255,255,255,0.75); padding: 56px 24px 28px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-brand .logo { font-size: 20px; font-weight: 900; color: var(--white); text-decoration: none; display: block; margin-bottom: 12px; }
+    .footer-brand .logo span { color: var(--gold); }
+    .footer-brand p { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.6); margin-bottom: 16px; }
+    .footer-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .footer-badge { background: rgba(255,255,255,0.08); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; color: rgba(255,255,255,0.7); }
+    .footer-col h4 { color: var(--white); font-size: 13px; font-weight: 700; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: color .2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.4); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── STICKY ENTRETIEN BTN ── */
+    .sticky-btn {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      background: var(--gold); color: var(--white);
+      padding: 14px 22px; border-radius: 50px;
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(232,160,32,0.4); transition: all .2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sticky-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(232,160,32,0.5); }
+
+    /* ── RESPONSIVE TABLETTE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 24px; }
+      .hero-card { display: none; }
+      .hero h1 { font-size: 32px; }
+      .financement-grid { grid-template-columns: 1fr; }
+      .mysilae-inner, .ext-inner, .connexion-inner { grid-template-columns: 1fr; gap: 32px; }
+      .blog-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .nav-right a:first-child { display: none; } /* cache le téléphone */
+    }
+
+    /* ── RESPONSIVE MOBILE ── */
+    @media (max-width: 600px) {
+      /* TOPBAR */
+      .topbar { font-size: 11px; padding: 7px 12px; }
+      .topbar a { display: none; }
+
+      /* NAV */
+      .nav-inner { padding: 0 14px; height: 58px; }
+      .logo { font-size: 18px; }
+      .nav-right { gap: 6px; }
+      .nav-right a:first-child { display: none; }
+      .btn-nav { padding: 7px 12px; font-size: 12px; }
+      .btn-gold { padding: 7px 12px; font-size: 12px; }
+
+      /* HERO */
+      .hero { padding: 40px 16px 36px; }
+      .hero h1 { font-size: 26px; letter-spacing: -0.5px; }
+      .hero p { font-size: 15px; }
+      .hero-badges { gap: 6px; }
+      .badge { font-size: 11px; padding: 4px 10px; }
+      .hero-stats { gap: 16px; flex-wrap: wrap; }
+      .hero-stat .num { font-size: 22px; }
+      .hero-stat .lbl { font-size: 11px; }
+      .hero-ctas { flex-direction: column; gap: 10px; }
+      .btn-hero-main, .btn-hero-sec { width: 100%; text-align: center; padding: 13px 20px; }
+
+      /* STATS BAR */
+      .statsbar { padding: 14px 16px; overflow-x: auto; }
+      .statsbar-inner { display: flex; gap: 20px; justify-content: flex-start; min-width: max-content; }
+      .stat-item .snum { font-size: 20px; }
+      .stat-item .slbl { font-size: 11px; }
+
+      /* SECTIONS */
+      section { padding: 48px 16px; }
+      .section-title { font-size: 24px; }
+      .section-sub { font-size: 14px; margin-bottom: 28px; }
+
+      /* TABS */
+      .section-tabs { gap: 0; margin-bottom: 24px; }
+      .tab-btn { padding: 10px 14px; font-size: 13px; }
+
+      /* FORMATIONS GRID */
+      .formations-grid { grid-template-columns: 1fr; gap: 16px; }
+      .card-header h3 { font-size: 15px; }
+      .card-footer { flex-direction: column; gap: 8px; }
+      .btn-card-main, .btn-card-sec { width: 100%; text-align: center; }
+
+      /* FINANCEMENT */
+      .financement-grid { grid-template-columns: 1fr; gap: 16px; }
+      .fin-card { padding: 24px 18px; }
+      .fin-card h3 { font-size: 18px; }
+
+      /* MYSILAE */
+      #mysilae { padding: 48px 16px; }
+      .mysilae-ctas { flex-direction: column; gap: 10px; }
+      .btn-mysilae-main, .btn-mysilae-sec { width: 100%; text-align: center; padding: 12px 16px; }
+      .dashboard-mock { padding: 14px; }
+      .dash-stats { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+      .dash-stat .n { font-size: 16px; }
+
+      /* EXTERNALISATION */
+      .ext-inner { grid-template-columns: 1fr; gap: 24px; }
+      .ext-card { padding: 22px 18px; }
+
+      /* TEMOIGNAGES */
+      .testi-grid { grid-template-columns: 1fr; gap: 14px; }
+      .testi-card { padding: 18px; }
+
+      /* BLOG */
+      .blog-grid { grid-template-columns: 1fr; gap: 16px; }
+      .blog-img { height: 140px; }
+
+      /* CONNEXION */
+      #connexion { padding: 48px 16px; }
+      .connexion-inner { grid-template-columns: 1fr; gap: 28px; }
+      .conn-left h2 { font-size: 24px; }
+      .conn-right { padding: 22px 18px; }
+      .conn-options { gap: 10px; }
+      .conn-option { padding: 14px 16px; gap: 12px; }
+      .conn-option .conn-ico { font-size: 22px; }
+
+      /* FOOTER */
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      footer { padding: 40px 16px 20px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .footer-links { justify-content: center; }
+
+      /* STICKY BTN */
+      .sticky-btn { bottom: 16px; right: 16px; padding: 11px 16px; font-size: 13px; }
+    }
+
+    /* ── RETOUCHE MODERNE 2026 ── */
+    nav { background: rgba(255,255,255,0.82); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); }
+    .topbar { background: linear-gradient(90deg, #0d1b35, #1a2d50 50%, #0d1b35); }
+    .hero::after {
+      content: ''; position: absolute; width: 620px; height: 620px; right: -160px; top: -200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(242,107,29,0.35), transparent 65%); filter: blur(10px);
+      animation: orb 12s ease-in-out infinite alternate; pointer-events: none; z-index: 0;
+    }
+    .hero-inner { z-index: 1; }
+    @keyframes orb { to { transform: translate(-80px, 90px) scale(1.12); } }
+    .hero h1 em { background: linear-gradient(90deg, #F26B1D, #FFB37A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-card { border-radius: 18px; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.6); }
+    .btn-gold, .btn-hero-main, .btn-devis-gold, .btn-mysilae-main, .btn-submit { box-shadow: 0 8px 24px -8px rgba(242,107,29,0.6); }
+    .btn-hero-main, .btn-hero-sec { border-radius: 12px; }
+    .section-tag { border-radius: 999px; letter-spacing: .3px; }
+    .formation-card, .blog-card { border-radius: 16px; }
+    .formation-card:hover, .blog-card:hover { box-shadow: 0 20px 50px -18px rgba(13,27,53,0.35), 0 0 0 1px rgba(242,107,29,0.35); transform: translateY(-5px); }
+    .card-header { background: linear-gradient(135deg, #0d1b35, #1a3560); }
+    .meta-tag.price { background: #F26B1D; color: #fff; font-weight: 700; }
+
+    /* 3 blocs */
+    #expertises { background: linear-gradient(180deg, #f8fafc, #fff); }
+    .blocs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .bloc {
+      position: relative; display: flex; flex-direction: column; text-decoration: none; color: var(--navy);
+      background: #fff; border: 1px solid var(--gray-200); border-radius: 20px; padding: 32px 28px 28px;
+      transition: transform .3s, box-shadow .3s, border-color .3s; overflow: hidden;
+    }
+    .bloc::before {
+      content: ''; position: absolute; inset: 0 0 auto 0; height: 4px;
+      background: linear-gradient(90deg, #F26B1D, #FFB37A); transform: scaleX(0); transform-origin: left; transition: transform .4s;
+    }
+    .bloc:hover { transform: translateY(-6px); box-shadow: 0 24px 60px -20px rgba(13,27,53,0.3); border-color: rgba(242,107,29,0.4); }
+    .bloc:hover::before { transform: scaleX(1); }
+    .bloc-num { position: absolute; top: 22px; right: 26px; font-size: 13px; font-weight: 700; color: var(--gray-500); letter-spacing: 1px; }
+    .bloc-ico { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: #fff1e6; margin-bottom: 22px; }
+    .bloc h3 { font-size: 21px; font-weight: 800; letter-spacing: -.4px; margin-bottom: 10px; }
+    .bloc p { font-size: 14.5px; color: var(--gray-500); line-height: 1.6; flex: 1; }
+    .bloc-price { font-size: 30px; font-weight: 900; color: #F26B1D; margin-top: 18px; letter-spacing: -.5px; }
+    .bloc-price small { font-size: 13px; font-weight: 600; color: var(--gray-500); letter-spacing: 0; }
+    .bloc-link { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--gray-100); font-weight: 700; font-size: 14px; color: #F26B1D; }
+    .bloc-accent { background: linear-gradient(160deg, #0d1b35, #1a3560); color: #fff; border-color: transparent; }
+    .bloc-accent p, .bloc-accent .bloc-price small, .bloc-accent .bloc-num { color: rgba(255,255,255,0.7); }
+    .bloc-accent .bloc-ico { background: rgba(242,107,29,0.18); }
+    .bloc-accent .bloc-link { border-color: rgba(255,255,255,0.12); }
+    @media (max-width: 900px) { .blocs-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .hero::after { animation: none; } }
+  </style>
+
+<style>
+#informations{padding:70px 24px;background:#f8fafc}
+#informations .section-inner{max-width:980px}
+#informations details{background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin:0 0 12px 0;padding:0}
+#informations summary{cursor:pointer;font-weight:700;padding:16px 20px;font-size:16px;color:#0d1b35}
+#informations .info-body{padding:0 20px 18px 20px;font-size:14.5px;line-height:1.65;color:#334155}
+#informations h4{margin:16px 0 4px 0;font-size:15px;color:#0d1b35}
+#informations table{border-collapse:collapse;width:100%;margin:8px 0}
+#informations td,#informations th{border:1px solid #e2e8f0;padding:7px 10px;text-align:left;vertical-align:top;font-size:14px}
+#informations th{background:#f1f5f9;width:30%}
+#informations ul{margin:6px 0 6px 20px}
+#informations a{color:#D9570C}
+.card-info{margin-top:12px;font-size:13.5px}
+.card-info a{color:#D9570C;font-weight:600;text-decoration:underline}
+</style>
+<style>
+.info-chip{display:inline-flex;align-items:center;gap:8px;position:relative;background:linear-gradient(135deg,#fff1e6,#fff);border:1px solid #F26B1D;border-radius:999px;padding:7px 14px;font-weight:600;text-decoration:none!important;color:#D9570C!important;transition:transform .2s,box-shadow .2s}
+.info-chip span{font-weight:400;color:#64748b;font-size:12px}
+.info-chip:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(242,107,29,.25)}
+.info-chip::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 12px);width:270px;background:#0d1b35;color:#fff;font-weight:400;font-size:12.5px;line-height:1.5;padding:12px 14px;border-radius:12px;opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;transition:all .22s;box-shadow:0 12px 32px rgba(0,0,0,.25);z-index:60}
+.info-chip:hover::after,.info-chip:focus::after{opacity:1;transform:none}
+#drawer-ov{position:fixed;inset:0;background:rgba(13,27,53,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:998}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,100%);background:#fff;box-shadow:-12px 0 40px rgba(0,0,0,.2);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:999;display:flex;flex-direction:column}
+body.drawer-open #drawer{transform:none}body.drawer-open #drawer-ov{opacity:1;pointer-events:auto}
+#drawer header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 22px;background:#0d1b35;color:#fff}
+#drawer header h3{font-size:16px;margin:0}#drawer header a{color:#ffd9bf;font-size:12.5px;text-decoration:none}
+#drawer button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+#drawer-body{padding:18px 22px 40px;overflow:auto;font-size:14.5px;line-height:1.65;color:#334155}
+#drawer-body table{border-collapse:collapse;width:100%}#drawer-body td,#drawer-body th{border-bottom:1px solid #e2e8f0;padding:9px 6px;text-align:left;vertical-align:top;font-size:14px}#drawer-body th{width:32%;color:#0d1b35}
+#drawer-body h4{margin:14px 0 4px;color:#0d1b35}#drawer-body a{color:#D9570C}
+</style>
+</head><body style="background:#f8fafc"><p style="padding:18px 24px"><a href="index.html" style="color:#D9570C;font-weight:600">← Retour au site META PAYE</a></p><section id="informations">
+  <div class="section-inner">
+    <div class="section-tag">ℹ️ Informations obligatoires</div>
+    <h2 class="section-title">Informations sur nos <em>formations</em></h2>
+    <p class="section-sub">Prérequis, objectifs, durée, délais d'accès, tarifs, accessibilité, résultats et recours : toutes les informations avant de vous inscrire. Dernière mise à jour : 18/12/2026.</p>
+    <h3 id="fiches" style="margin:10px 0 12px 0">Fiches d'information par formation</h3>
+    <details open id="fiche-gp-cfa"><summary>Gestionnaire de Paie en apprentissage (CFA) : fiche d'information</summary><div class="info-body"><table><tr><th>Public visé et prérequis</th><td>Jeunes de 16 à 29 ans révolus à la signature du contrat (sans limite d'âge pour les travailleurs reconnus handicapés ou les sportifs de haut niveau). Aucun diplôme exigé. Prérequis évalués en entretien de positionnement : maîtrise correcte du français écrit et oral, calcul numérique (pourcentages, prorata), bureautique de base, motivation pour les métiers de la paie. Avoir un employeur : le CFA accompagne la recherche.</td></tr><tr><th>Objectifs</th><td>Obtenir le titre professionnel Gestionnaire de paie : CCP 1 « Réaliser la gestion administrative, juridique et la présentation des bulletins de paie » et CCP 2 « Valoriser en paie les événements de la vie professionnelle ».</td></tr><tr><th>Durée et rythme</th><td>Contrat d'apprentissage de 12 mois. 420 heures de formation au CFA (un jour par semaine, complété par des journées regroupées selon le calendrier individuel) et le reste du temps en entreprise, auprès du maître d'apprentissage.</td></tr><tr><th>Lieu</th><td>Now Smart Parc, 11 avenue Dubonnet, 92400 Courbevoie.</td></tr><tr><th>Modalités pédagogiques</th><td>Formation en présentiel au CFA : apports, cas pratiques, travail sur le logiciel de paie. Missions en entreprise encadrées par le maître d'apprentissage et suivies dans un livret de suivi.</td></tr><tr><th>Évaluation et certification</th><td>Évaluation à la fin de chaque module, examen blanc, livret de suivi. Certification devant un jury de professionnels nommé par la DREETS : mise en situation professionnelle (4 h 15), entretien technique (30 min), entretien final (20 min).</td></tr><tr><th>Délai d'accès</th><td>Entrée à la date de début du contrat d'apprentissage, après entretien de positionnement et dépôt du dossier auprès de l'OPCO. Contactez-nous pour fixer l'entretien.</td></tr><tr><th>Tarif et financement</th><td>7 000 € net de taxe par année de contrat. Gratuit pour l'apprenti. Financement par l'OPCO de l'employeur, selon son niveau de prise en charge.</td></tr><tr><th>Certification</th><td>Titre professionnel Gestionnaire de paie, RNCP37948, niveau 5 (équivalent Bac+2), délivré par le ministère chargé du travail. Enregistrement jusqu'au 29/12/2028. Deux blocs de compétences capitalisables ; équivalences partielles avec RNCP35633 ; VAE possible. En cas de réussite partielle, les CCP obtenus restent acquis. Poursuite possible vers un niveau 6 sous réserve d'admission. Débouchés : gestionnaire de paie, collaborateur paie, technicien paie, assistant paie.</td></tr><tr><th>Accessibilité</th><td>Formation ouverte aux personnes en situation de handicap. Contactez le référent handicap avant l'inscription (<a href="#accessibilite">voir la rubrique Accessibilité</a>) pour étudier les adaptations.</td></tr><tr><th>Résultats</th><td>META PAYE est un nouvel organisme : la première promotion est en cours (2026-2027). Les taux d'obtention, de présentation, de réussite partielle, d'abandon et de non-présentation seront publiés à la fin de la session avec leur méthode de calcul. <a href="#indicateurs">Voir les indicateurs de résultats</a>.</td></tr><tr><th>Contact</th><td>contact@metapaye.fr · 09 72 21 05 13</td></tr></table></div></details><details open id="fiche-gp-fc"><summary>Gestionnaire de Paie en formation continue : fiche d'information</summary><div class="info-body"><table><tr><th>Public visé et prérequis</th><td>Demandeurs d'emploi en reconversion, salariés, assistants administratifs ou comptables. Aucun diplôme exigé. Prérequis évalués en entretien de positionnement : français écrit et oral, calcul numérique, bureautique de base, disponibilité pour l'alternance centre / entreprise.</td></tr><tr><th>Objectifs</th><td>Obtenir le titre professionnel Gestionnaire de paie (RNCP37948, niveau 5) : bulletins de paie, droit social, cotisations, absences, fin de contrat, DSN, logiciel de paie.</td></tr><tr><th>Durée et rythme</th><td>6 mois : 420 heures de formation en centre (12 semaines), puis 420 heures de stage en entreprise (12 semaines).</td></tr><tr><th>Lieu et modalités</th><td>Now Smart Parc, 11 avenue Dubonnet, 92400 Courbevoie, en présentiel ou à distance selon la session. Cours, travaux pratiques, mises en situation, pratique du logiciel de paie. 10 stagiaires maximum par session.</td></tr><tr><th>Évaluation et certification</th><td>Positionnement à l'entrée, évaluations en cours de formation, examen blanc. Certification devant un jury de professionnels nommé par la DREETS dans un centre agréé.</td></tr><tr><th>Délai d'accès</th><td>Inscription après entretien de positionnement. Convocation envoyée au plus tard 15 jours avant le début de la formation. Dossier de financement à déposer avant le début.</td></tr><tr><th>Tarif et financement</th><td>7 000 € par stagiaire, exonéré de TVA. Financements : CPF, France Travail (AIF), OPCO, plan de développement des compétences, financement personnel.</td></tr><tr><th>Accessibilité</th><td>Formation ouverte aux personnes en situation de handicap. Contactez le référent handicap avant l'inscription (<a href="#accessibilite">voir la rubrique Accessibilité</a>) pour étudier les adaptations.</td></tr><tr><th>Résultats</th><td>META PAYE est un nouvel organisme : la première promotion est en cours (2026-2027). Les taux d'obtention, de présentation, de réussite partielle, d'abandon et de non-présentation seront publiés à la fin de la session avec leur méthode de calcul. <a href="#indicateurs">Voir les indicateurs de résultats</a>.</td></tr><tr><th>Contact</th><td>contact@metapaye.fr · 09 72 21 05 13</td></tr></table></div></details><details open id="fiche-mysilae"><summary>Formation Logiciel mySilae : fiche d'information</summary><div class="info-body"><table><tr><th>Public et prérequis</th><td>Personnes chargées de la paie ou de la gestion sociale. Prérequis : être à l'aise avec un ordinateur et connaître les notions de base du bulletin de paie.</td></tr><tr><th>Objectifs</th><td>Utiliser mySilae : gérer un dossier salarié, saisir les variables, éditer et contrôler les bulletins, produire la DSN.</td></tr><tr><th>Durée et modalités</th><td>2 jours (14 heures), à distance en visioconférence avec partage d'écran. Démonstration, pratique guidée sur le logiciel, cas pratiques.</td></tr><tr><th>Évaluation</th><td>Exercices en cours de séance, évaluation finale, questionnaire de satisfaction ; attestation de fin de formation remise au stagiaire.</td></tr><tr><th>Délai d'accès</th><td>Sous 15 jours après la signature de la convention, à une date fixée d'un commun accord.</td></tr><tr><th>Tarif</th><td>1 000 € HT par jour de formation, soit 2 000 € HT pour les 2 jours.</td></tr><tr><th>Accessibilité</th><td>Formation ouverte aux personnes en situation de handicap. Contactez le référent handicap avant l'inscription (<a href="#accessibilite">voir la rubrique Accessibilité</a>) pour étudier les adaptations.</td></tr><tr><th>Contact</th><td>contact@metapaye.fr · 09 72 21 05 13</td></tr></table></div></details><details open id="fiche-dsn"><summary>Maîtriser la DSN 2026 : fiche d'information</summary><div class="info-body"><table><tr><th>Public et prérequis</th><td>Personnes chargées de la paie ou de la gestion sociale. Prérequis : être à l'aise avec un ordinateur et connaître les notions de base du bulletin de paie.</td></tr><tr><th>Objectifs</th><td>Comprendre les évolutions de la DSN 2026, corriger les anomalies, traiter la DSN prévoyance.</td></tr><tr><th>Durée et modalités</th><td>1 jour (7 heures), en présentiel ou à distance. Démonstration, pratique guidée sur le logiciel, cas pratiques.</td></tr><tr><th>Évaluation</th><td>Exercices en cours de séance, évaluation finale, questionnaire de satisfaction ; attestation de fin de formation remise au stagiaire.</td></tr><tr><th>Délai d'accès</th><td>Sous 15 jours après la signature de la convention, à une date fixée d'un commun accord.</td></tr><tr><th>Tarif</th><td>Sur devis.</td></tr><tr><th>Accessibilité</th><td>Formation ouverte aux personnes en situation de handicap. Contactez le référent handicap avant l'inscription (<a href="#accessibilite">voir la rubrique Accessibilité</a>) pour étudier les adaptations.</td></tr><tr><th>Contact</th><td>contact@metapaye.fr · 09 72 21 05 13</td></tr></table></div></details>
+    <details open id="indicateurs"><summary>Indicateurs de résultats</summary><div class="info-body">
+      <p><strong>CFA META PAYE (UAI 0912571A).</strong> Les indicateurs officiels des CFA (taux d'obtention des diplômes ou titres, de poursuite d'études, d'insertion professionnelle, de rupture des contrats, taux de valeur ajoutée) sont publiés sur <a href="https://www.inserjeunes.education.gouv.fr/diffusion/accueil" target="_blank" rel="noopener">InserJeunes</a>.</p>
+      <p><strong>Nouvel organisme.</strong> META PAYE accueille sa première promotion en 2026-2027 : aucun résultat de cohorte n'est encore disponible. Les taux de présentation, d'obtention, de réussite partielle, d'échec, d'abandon et de non-présentation seront publiés ici à la fin de la session, avec la méthode de calcul. Tant que les données ne sont pas disponibles sur InserJeunes, META PAYE calcule et publie ses propres résultats.</p>
+      <p><strong>Repères nationaux du titre</strong> (France Compétences, promotion 2021) : 80 % en emploi à six mois, 75 % dans le métier visé.</p>
+      <p>Documents : <a href="docs/Indicateurs-methode-de-calcul.pdf">méthode de calcul des résultats</a> · <a href="docs/Fiche-certification-resultats-tarifs-GP.pdf">fiche certification, résultats et tarifs</a>.</p>
+    </div></details>
+    <details open id="accessibilite"><summary>Accessibilité et personnes en situation de handicap</summary><div class="info-body">
+      <p>Nos formations sont ouvertes aux personnes en situation de handicap. <strong>Contact du référent handicap :</strong> contact@metapaye.fr, 09 72 21 05 13. Il étudie avec vous, avant l'inscription, les adaptations possibles de la formation, des supports, des épreuves et du poste en entreprise, en lien avec les partenaires spécialisés (Agefiph, Cap emploi, Ressource Handicap Formation, MDPH).</p>
+      <h4>Personnes sourdes ou malentendantes</h4>
+      <p>Vous pouvez nous joindre sans téléphoner : par e-mail à <a href="mailto:contact@metapaye.fr">contact@metapaye.fr</a> (objet : « Accessibilité »). Nous répondons par écrit sous 48 heures ouvrées. Sur demande, un rendez-vous peut se faire en visioconférence avec sous-titrage, ou en présentiel avec échange écrit.</p>
+      <h4>Informations sur l'accès aux locaux</h4>
+      <p>Les locaux sont situés à Now Smart Parc, 11 avenue Dubonnet, 92400 Courbevoie. Les informations sur l'accessibilité des locaux vous sont communiquées par le référent handicap avant l'inscription.</p>
+    </div></details>
+    <details open id="cgv"><summary>Conditions générales de vente (CGV)</summary><div class="info-body">
+      <p>Les CGV s'appliquent à toutes les prestations de formation professionnelle de META PAYE. Elles précisent l'inscription, les tarifs, le paiement, l'annulation et le report, le remplacement d'un participant, la propriété intellectuelle et la responsabilité.</p>
+      <p><a href="docs/CGV-META-PAYE-2026.pdf" target="_blank" rel="noopener">Télécharger les conditions générales de vente (PDF)</a> · <a href="docs/Procedure-report-annulation.pdf" target="_blank" rel="noopener">Procédure de report et d'annulation (PDF)</a></p>
+    </div></details>
+    <details open id="mentions-legales"><summary>Mentions légales</summary><div class="info-body">
+      <table>
+        <tr><th>Éditeur du site</th><td>META PAYE, société par actions simplifiée unipersonnelle (SASU)</td></tr>
+        <tr><th>Siège social</th><td>3 Place Marx Dormoy, 91270 Vigneux-sur-Seine</td></tr>
+        <tr><th>Identification</th><td>SIRET 907 966 592 00020 · Déclaration d'activité de formation n° 11911182891 (enregistrée auprès du préfet de région d'Île-de-France ; cet enregistrement ne vaut pas agrément de l'État) · CFA, UAI 0912571A</td></tr>
+        <tr><th>Lieu de formation du CFA</th><td>Now Smart Parc, 11 avenue Dubonnet, 92400 Courbevoie</td></tr>
+        <tr><th>Directeur de la publication</th><td>Le représentant légal de META PAYE</td></tr>
+        <tr><th>Contact</th><td>contact@metapaye.fr · 09 72 21 05 13</td></tr>
+        <tr><th>Hébergement</th><td>GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis)</td></tr>
+        <tr><th>TVA</th><td>Prestations de formation professionnelle continue exonérées de TVA (art. 261-4-4° du CGI), sous réserve du maintien de l'attestation fiscale.</td></tr>
+        <tr><th>Propriété intellectuelle</th><td>Les contenus du site (textes, logos, supports) sont protégés. Toute reproduction sans autorisation écrite est interdite.</td></tr>
+      </table>
+    </div></details>
+    <details open id="confidentialite"><summary>Politique de confidentialité (RGPD)</summary><div class="info-body">
+      <p><strong>Responsable du traitement :</strong> META PAYE, 3 Place Marx Dormoy, 91270 Vigneux-sur-Seine, contact@metapaye.fr.</p>
+      <p><strong>Données collectées :</strong> identité, coordonnées et informations nécessaires à votre demande (devis, inscription, candidature, réclamation), transmises par formulaire ou par e-mail.</p>
+      <p><strong>Finalités et bases légales :</strong> répondre à vos demandes et exécuter le contrat de formation (exécution du contrat ou mesures précontractuelles), respecter nos obligations légales et de financement (OPCO, France Travail, Caisse des Dépôts), améliorer la qualité de nos formations.</p>
+      <p><strong>Destinataires :</strong> équipe META PAYE, financeurs et organismes certificateurs concernés par votre dossier, prestataires techniques. Pas de vente de données.</p>
+      <p><strong>Durée de conservation :</strong> le temps nécessaire à la relation contractuelle, puis selon les durées légales (par exemple obligations comptables et de financement).</p>
+      <p><strong>Vos droits :</strong> accès, rectification, effacement, limitation, opposition et portabilité. Écrivez à contact@metapaye.fr ; vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    </div></details>
+  </div>
+</section></body></html>
